@@ -8,9 +8,9 @@ Run `node ~/.agentrun-skills/current/scripts/cli.mjs update --source <console-or
 
 ## Prefer an existing MCP connection
 
-Discover native MCP tools and connection status for `<api-origin>/api/v2/mcp`. Reuse an authenticated connection; verify with a read-only quota tool if available. Discover current tool names and schemas rather than assuming a fixed tool count. No REST token is needed if MCP can perform the requested task.
+Discover native MCP tools and connection status for `<api-origin>/mcp`. The production AgentRun endpoint is `https://api.agentrun.ai/mcp`; use the supplied API origin for staging or previews. Reuse an authenticated connection; verify with a read-only quota tool if available. Discover current tool names and schemas rather than assuming a fixed tool count. No REST token is needed if MCP can perform the requested task.
 
-If MCP is missing, offer MCP setup or REST access without replacing a working connection. For Claude Code, the existing Grep-compatible command is `claude mcp add --transport http --scope project agentrun <api-origin>/api/v2/mcp`, then `/mcp` for the host's OAuth flow. Other clients should use their native remote MCP configuration and authentication UI. Preserve unrelated MCP settings. Registration may require reconnecting/restarting discovery. Only a successful authenticated tool call verifies readiness. MCP OAuth is for `/api/v2/mcp`; a REST API key, REST OAuth token or legacy email-OTP JWT is not interchangeable. Do not extract tokens from another client's configuration.
+If MCP is missing, offer MCP setup or REST access without replacing a working connection. For Claude Code, run `claude mcp add --transport http --scope project agentrun <api-origin>/mcp`, then `/mcp` for the host's OAuth flow. Other clients should use their native remote MCP configuration and authentication UI. Preserve unrelated MCP settings. Registration may require reconnecting/restarting discovery. Only a successful authenticated tool call verifies readiness. MCP OAuth is for `<api-origin>/mcp`; a REST API key, REST OAuth token or legacy email-OTP JWT is not interchangeable. Do not extract tokens from another client's configuration.
 
 ## REST/API readiness
 

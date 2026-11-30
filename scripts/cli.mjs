@@ -42,7 +42,7 @@ export async function status({ origin, home = os.homedir(), env = process.env, f
   const auth = await credential({ origin, home, env });
   if (!auth) {
     const metadata = await discovery(origin, fetcher);
-    return { ready: false, status: 'setup_required', api_origin: origin, mcp_url: `${origin}/api/v2/mcp`, authorization_servers: metadata.authorization_servers || [], note: 'Reuse authenticated MCP, configure an API key, or provision a supported OAuth identity. MCP must be verified in the coding-agent host.' };
+    return { ready: false, status: 'setup_required', api_origin: origin, mcp_url: `${origin}/mcp`, authorization_servers: metadata.authorization_servers || [], note: 'Reuse authenticated MCP, configure an API key, or provision a supported OAuth identity. MCP must be verified in the coding-agent host.' };
   }
   const response = await fetcher(`${origin}/api/v2/quota`, { headers: { Authorization: `Bearer ${auth.token}` }, redirect: 'error', signal: AbortSignal.timeout(20000) });
   if (!response.ok) return { ready: false, status: response.status === 401 ? 'authentication_required' : response.status === 403 ? 'permission_required' : response.status === 402 ? 'funding_required' : 'unavailable', http_status: response.status, api_origin: origin };

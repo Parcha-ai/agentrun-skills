@@ -74,3 +74,12 @@ test('unsupported grant is rejected before reading or sending a secret',async t=
 test('failed update stops ensure before authentication',async t=>{
  let count=0;await assert.rejects(main(['ensure','--source',source,'--api-origin',origin],{home:await home(t),env:{},fetcher:async()=>{count++;return new Response('',{status:503});}}),/HTTP 503/);assert.equal(count,1);
 });
+test('the MCP URL given to a reader or a host is <api-origin>/mcp: sign-in is refused at /api/v2/mcp',async t=>{
+ const options={origin,home:await home(t),env:{},fetcher:async()=>response({resource:`${origin}/api/v2`})};
+ assert.equal((await status(options)).mcp_url,`${origin}/mcp`);
+ const root=path.resolve(import.meta.dirname,'..'),stale=[];
+ async function walk(dir){for(const entry of await fs.readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await walk(file);else if(/\.(md|mjs|json)$/.test(entry.name)&&(await fs.readFile(file,'utf8')).includes('/api/v2/mcp'))stale.push(path.relative(root,file));}}
+ await walk(path.join(root,'skills'));await walk(path.join(root,'scripts'));
+ if((await fs.readFile(path.join(root,'README.md'),'utf8')).includes('/api/v2/mcp'))stale.push('README.md');
+ assert.deepEqual(stale,[]);
+});
