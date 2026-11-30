@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { install, digest } from '../scripts/install.mjs';
 import { status, login, credential, main } from '../scripts/cli.mjs';
 const source='https://console.example/agentrun-skills', origin='https://api.example';
@@ -77,7 +78,7 @@ test('failed update stops ensure before authentication',async t=>{
 test('the MCP URL given to a reader or a host is <api-origin>/mcp: sign-in is refused at /api/v2/mcp',async t=>{
  const options={origin,home:await home(t),env:{},fetcher:async()=>response({resource:`${origin}/api/v2`})};
  assert.equal((await status(options)).mcp_url,`${origin}/mcp`);
- const root=path.resolve(import.meta.dirname,'..'),stale=[];
+ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),stale=[];
  async function walk(dir){for(const entry of await fs.readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await walk(file);else if(/\.(md|mjs|json)$/.test(entry.name)&&(await fs.readFile(file,'utf8')).includes('/api/v2/mcp'))stale.push(path.relative(root,file));}}
  await walk(path.join(root,'skills'));await walk(path.join(root,'scripts'));
  if((await fs.readFile(path.join(root,'README.md'),'utf8')).includes('/api/v2/mcp'))stale.push('README.md');
