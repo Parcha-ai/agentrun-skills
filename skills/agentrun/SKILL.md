@@ -5,6 +5,8 @@ description: Build and run hosted AgentRun agents, swarms and loops, author skil
 
 # AgentRun
 
+> This copy is archived. The maintained skill is served by the AgentRun console at `https://console.agentrun.ai/agentrun-skills/`; update with `node ~/.agentrun-skills/current/scripts/cli.mjs update --source https://console.agentrun.ai/agentrun-skills`.
+
 AgentRun hosts execution; this coding agent handles clarification and API/MCP operations. The console manages and observes work. No enterprise Runner or local model runtime is required.
 
 ## Before every task
@@ -27,4 +29,4 @@ AgentRun hosts execution; this coding agent handles clarification and API/MCP op
 
 Use a local AGENTRUN_API_KEY or AGENTRUN_ACCESS_TOKEN only with the explicitly matching AGENTRUN_API_ORIGIN. Prefer SDK helpers supported by the current installed SDK. Read the selected environment's /api/v2/openapi.json for REST contracts. Legacy names such as expert_id may still be wire fields; do not rename them based on UI labels.
 
-Keep broad domain skills in the hosted skills library; discover and attach them as needed. Do not install hundreds of research skills into the user's coding agent or expose internal-only Brain tools as public APIs.
+Keep broad domain skills in the hosted skills library; discover and attach them as needed. Do not install hundreds of research skills into the user's coding agent or expose internal-only tools as public APIs.
